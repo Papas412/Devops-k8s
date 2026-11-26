@@ -23,6 +23,18 @@ class TicketIn(BaseModel):
 def health():
     return {"status": "ok"}
 
+@app.get("/ready")
+def ready():
+    """Return 200 if the database is reachable."""
+    try:
+        with db.connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT 1")
+                cur.fetchone()
+    except Exception:
+        raise HTTPException(status_code=503, detail="database unavailable")
+    return {"status": "ready"}
+
 
 @app.post("/tickets", status_code=201)
 def create_ticket(ticket: TicketIn):

@@ -15,6 +15,17 @@ Deploy the four-service **Desk** application (`web`, `api`, `worker`, `postgres`
 - **Worker stubs:** Leave the `TODO` stubs in [worker/app/db.py](worker/app/db.py) and [worker/app/main.py](worker/app/main.py) intact for now, and implement them in **Milestone 8** to practice a real CI/CD (GitHub Actions) + ArgoCD rollout.
 - **Web → API routing:** Use `API_BASE = "/api"` (with a `/api/` fallback in [web/nginx.conf](web/nginx.conf) so `docker compose up` keeps working), plus add a host-based `api.desk.local` rule in Milestone 4 to practice **both** path-based and host-based routing.
 
+### Progress
+- [x] **Milestone 1 — App Readiness for Kubernetes** (`web/index.html`, `web/nginx.conf`, `api/app/main.py` updated & verified locally; push to `main` to trigger GitHub Actions)
+- [ ] **Milestone 0 — Bare-Metal Cluster Readiness & Prerequisites** *(next up once `lenovo`, `hp`, `dell` are online)*
+- [ ] **Milestone 2 — Namespace, Config, Secrets & Stateful Postgres**
+- [ ] **Milestone 3 — Stateless Workloads (`api`, `worker`, `web`)**
+- [ ] **Milestone 4 — Ingress, Gateway API & NetworkPolicies**
+- [ ] **Milestone 5 — Autoscaling, Pod Scheduling & RBAC**
+- [ ] **Milestone 6 — Helm Packaging**
+- [ ] **Milestone 7 — CKA Troubleshooting Drills**
+- [ ] **Milestone 8 — CI/CD & ArgoCD Rollout (Implement `worker` Stubs)**
+
 ### Target Kubernetes Architecture
 
 ```mermaid

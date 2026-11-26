@@ -17,7 +17,7 @@
 
   <script>
     // In the cluster, point this at the API ingress host.
-    const API_BASE = "http://localhost:8000";
+    const API_BASE = "/api";
 
     async function loadTickets() {
       const response = await fetch(`${API_BASE}/tickets`);
